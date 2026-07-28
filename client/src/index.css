@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* =============================================
+   KEYFRAME ANIMATIONS
+   ============================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseFast {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes rowReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-['Outfit'] bg-white text-slate-800 antialiased overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* =============================================
+   PAGE BACKGROUND BLOBS (reusable wrapper)
+   ============================================= */
+.nav-item.active .nav-text,
+.nav-item:hover .nav-text {
+  color: #56C8FF !important;
+}
+
+.nav-item.active .nav-icon,
+.nav-item:hover .nav-icon {
+  /* Filter to convert black to #56C8FF */
+  filter: brightness(0) saturate(100%) invert(67%) sepia(26%) saturate(2716%) hue-rotate(182deg) brightness(107%) contrast(106%);
+}
+
+.page-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-blobs::before {
+  content: '';
+  position: absolute;
+  top: 5%;
+  right: 10%;
+  width: 600px;
+  height: 600px;
+  background: #ffb3f6;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.35;
+}
+
+.page-blobs::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  width: 600px;
+  height: 600px;
+  background: #9cf1ff;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.4;
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.custom-navbar {
+  width: 837px;
+  height: 60px;
+  padding-top: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
+  padding-left: 46px;
+  gap: 10px;
+  transform: rotate(0deg);
+  opacity: 1;
+}
+
+/* =============================================
+   CARD
+   ============================================= */
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 20px 40px -10px rgba(0, 0, 0, 0.07);
+}
+
+/* keep glass-panel as alias for card */
+.glass-panel {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 20px 40px -10px rgba(0, 0, 0, 0.07);
+}
+
+.glass-panel-strong {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 8px 10px -1px rgba(0, 0, 0, 0.06), 0 30px 60px -10px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================================
+   BUTTONS
+   Theme:  Primary = #45c4ff (cyan)
+           Secondary = #df6aff (magenta)
+   ============================================= */
+.button-primary {
+  @apply relative overflow-hidden text-white font-bold py-3 px-8 rounded-2xl transition-all duration-200 cursor-pointer;
+  background: #45c4ff;
+  box-shadow: 0 6px 18px -4px rgba(69, 196, 255, 0.45);
+}
+
+.button-primary:not(:disabled):hover {
+  @apply -translate-y-0.5;
+  background: #2eb9f5;
+  box-shadow: 0 10px 24px -4px rgba(69, 196, 255, 0.5);
+}
+
+.button-primary:not(:disabled):active {
+  @apply translate-y-0;
+  box-shadow: none;
+}
+
+.button-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+  background: #b0e5fb;
+  box-shadow: none;
+}
+
+.button-secondary {
+  @apply relative overflow-hidden text-white font-bold py-3 px-8 rounded-2xl transition-all duration-200 cursor-pointer;
+  background: #df6aff;
+  box-shadow: 0 6px 18px -4px rgba(223, 106, 255, 0.45);
+}
+
+.button-secondary:not(:disabled):hover {
+  @apply -translate-y-0.5;
+  background: #d155f5;
+  box-shadow: 0 10px 24px -4px rgba(223, 106, 255, 0.5);
+}
+
+.button-secondary:not(:disabled):active {
+  @apply translate-y-0;
+  box-shadow: none;
+}
+
+.button-secondary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+  background: #f0b8ff;
+  box-shadow: none;
+}
+
+.button-ghost {
+  @apply py-2.5 px-5 rounded-xl text-slate-500 font-semibold transition-all duration-200;
+}
+
+.button-ghost:hover {
+  @apply text-slate-800 bg-slate-100;
+}
+
+/* =============================================
+   FORM INPUTS
+   ============================================= */
+.input-field {
+  @apply w-full bg-white border-2 border-slate-200 rounded-xl px-5 py-3 text-slate-800 placeholder-slate-400 transition-all duration-200;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #45c4ff;
+  box-shadow: 0 0 0 4px rgba(69, 196, 255, 0.18);
+}
+
+.select-field {
+  @apply w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-slate-800 transition-all duration-200 cursor-pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 42px;
+}
+
+.select-field:focus {
+  border-color: #45c4ff;
+  box-shadow: 0 0 0 4px rgba(69, 196, 255, 0.18);
+}
+
+.select-field option {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+/* =============================================
+   BADGES
+   ============================================= */
+.badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+}
+
+.divider-or {
+  @apply flex items-center gap-4 my-6 text-slate-400 text-sm font-bold uppercase tracking-widest;
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: '';
+  @apply flex-1 h-px bg-slate-200;
+}
+
+/* =============================================
+   ANIMATION UTILITIES
+   ============================================= */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-pulse-fast {
+  animation: pulseFast 1.5s ease-in-out infinite;
+}
+
+.animate-row-reveal {
+  animation: rowReveal 0.3s ease-out both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* =============================================
+   OPTION BUTTONS (Kahoot Style — unchanged)
+   ============================================= */
+.option-btn {
+  @apply relative flex items-center gap-4 p-5 rounded-2xl font-bold text-xl text-white transition-all duration-200 cursor-pointer text-left shadow-sm;
+  border-bottom-width: 6px;
+}
+
+.option-btn:not(:disabled):hover {
+  @apply -translate-y-1 brightness-105;
+}
+
+.option-btn:disabled {
+  @apply cursor-not-allowed opacity-70;
+  border-bottom-width: 2px;
+  transform: translateY(4px);
+}
+
+.option-red {
+  background-color: #E21B3C;
+  border-bottom-color: #B1122D;
+}
+
+.option-blue {
+  background-color: #1368CE;
+  border-bottom-color: #0F509E;
+}
+
+.option-yellow {
+  background-color: #D89E00;
+  border-bottom-color: #A37700;
+}
+
+.option-green {
+  background-color: #26890C;
+  border-bottom-color: #1A6008;
+}
+
+.option-red:not(:disabled):hover {
+  box-shadow: 0 12px 20px -5px rgba(226, 27, 60, 0.4);
+}
+
+.option-blue:not(:disabled):hover {
+  box-shadow: 0 12px 20px -5px rgba(19, 104, 206, 0.4);
+}
+
+.option-yellow:not(:disabled):hover {
+  box-shadow: 0 12px 20px -5px rgba(216, 158, 0, 0.4);
+}
+
+.option-green:not(:disabled):hover {
+  box-shadow: 0 12px 20px -5px rgba(38, 137, 12, 0.4);
+}
+
+.option-label {
+  @apply w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-lg font-black text-lg bg-white/25 text-white shadow-inner;
+}
